@@ -1,0 +1,13 @@
+[
+  { "key": "name", "en": "What is your name?", "ta": "உங்கள் பெயர் என்ன?" },
+  { "key": "father_name", "en": "Father / Husband name?", "ta": "தந்தை / கணவர் பெயர்?" },
+  { "key": "designation", "en": "Last designation?", "ta": "கடைசி பதவி?" },
+  { "key": "ppo", "en": "PPO number?", "ta": "PPO எண்?" },
+  { "key": "dob", "en": "Date of birth?", "ta": "பிறந்த தேதி?" },
+  { "key": "dor", "en": "Date of retirement?", "ta": "ஓய்வு பெற்ற தேதி?" },
+  {
+    "key": "__family_start__",
+    "en": "Do you want to add a family member? (yes / no)",
+    "ta": "குடும்ப உறுப்பினரை சேர்க்க விரும்புகிறீர்களா? (ஆம் / இல்லை)"
+  }
+]

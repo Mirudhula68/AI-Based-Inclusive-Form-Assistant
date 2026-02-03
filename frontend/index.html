@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pension Chatbot</title>
+<style>
+body { background:#f4f7f9; font-family:Arial }
+#chat { width:400px; margin:30px auto; background:white; padding:15px }
+.bot { color:#2c3e50 }
+.user { text-align:right; color:#1abc9c }
+input { width:100%; padding:8px }
+</style>
+</head>
+<body>
+
+<div id="chat">
+  <div class="bot">Choose Language</div>
+  <button onclick="start('en')">English</button>
+  <button onclick="start('ta')">தமிழ்</button>
+</div>
+
+<script>
+let input;
+
+async function start(lang){
+  const r = await fetch(`http://127.0.0.1:8000/language/${lang}`,{method:"POST"});
+  const d = await r.json();
+  ask(d.question);
+}
+
+function ask(q){
+  const chat = document.getElementById("chat");
+  chat.innerHTML += `<div class="bot">${q}</div>`;
+  input = document.createElement("input");
+  input.onkeydown = async e=>{
+    if(e.key==="Enter"){
+      chat.innerHTML += `<div class="user">${input.value}</div>`;
+      const r = await fetch("http://127.0.0.1:8000/answer?value="+input.value,{method:"POST"});
+      const d = await r.json();
+      input.remove();
+      if(d.question) ask(d.question);
+      else window.location.href = "http://127.0.0.1:8000/finish";
+    }
+  }
+  chat.appendChild(input);
+  input.focus();
+}
+</script>
+</body>
+</html>
